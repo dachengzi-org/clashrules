@@ -1,0 +1,15 @@
+# ==============================================================================
+# Zapret 冲突覆盖 / 强制走代理列表（仅放真正会与白名单或 ACL 默认规则冲突的极少数域名）
+# 无冗余域名：未在此表且不在 Zapret_Whitelist.list 的海外封锁站，会自动由下方 ACL4SSR
+# 原版规则（ProxyMedia / ProxyGFWlist / 漏网之鱼）走代理。
+# ==============================================================================
+
+# --- 1. 会命中路由器 CF 优选 IP 但实测 Zapret 不可用/超时的域名（防止被白名单 CF IP 误吸） ---
+DOMAIN,vimeo.com
+DOMAIN,www.vimeo.com
+DOMAIN,w.wallhaven.cc
+
+# --- 2. ACL4SSR 原版「🎮 游戏平台」默认直连，但合肥移动被阻断的 Steam 社区与 Fastly 静态资源 ---
+# （不影响 SteamCN.list 国内游戏高速直连下载；如你已把「🎮 游戏平台」手动切代理可删掉这两行）
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamstatic.com

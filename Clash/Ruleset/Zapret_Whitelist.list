@@ -1,0 +1,132 @@
+# ==============================================================================
+# Zapret 白名单总表（合肥移动 + zapret2 实测可用，统一指向「⚡ Zapret穿透」）
+# 维护说明：按分类用 === 分割线整理，想给新站点/下载源/优选 IP 走 Zapret 直接加进来即可；
+# 仅当某域名会与本表（如 CF 优选 IP）或 ACL 默认直连冲突需强制走代理时，才加到 Zapret_Force_Proxy.list。
+# ==============================================================================
+
+# ==============================================================================
+# 1. 高耗流文件下载 / 代码托管 / AI 模型权重 / 容器镜像 / 网盘
+# ==============================================================================
+# --- GitHub 代码、Release 与容器 ---
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,ghcr.io
+
+# --- AI 模型权重与素材大文件（无地区 IP 封锁） ---
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,civitai.com
+
+# --- Docker 镜像与软件源 / 公共静态 CDN ---
+DOMAIN,hub.docker.com
+DOMAIN,registry-1.docker.io
+DOMAIN,production.cloudflare.docker.com
+DOMAIN-SUFFIX,docker.io
+DOMAIN,cdn.jsdelivr.net
+DOMAIN,unpkg.com
+DOMAIN,cdnjs.cloudflare.com
+DOMAIN,pypi.org
+DOMAIN-SUFFIX,pythonhosted.org
+DOMAIN,registry.npmjs.org
+
+# --- 网盘、文件托管与开源/APK 下载 ---
+DOMAIN-SUFFIX,dropbox.com
+DOMAIN-SUFFIX,dropboxusercontent.com
+DOMAIN-SUFFIX,dropboxstatic.com
+DOMAIN-SUFFIX,mega.nz
+DOMAIN-SUFFIX,mega.io
+DOMAIN-SUFFIX,mega.co.nz
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,pixeldrain.com
+DOMAIN-SUFFIX,pixeldra.in
+DOMAIN-SUFFIX,f-droid.org
+DOMAIN-SUFFIX,apkmirror.com
+
+# ==============================================================================
+# 2. 图片 CDN 与画站 / 社区媒体附件
+# ==============================================================================
+DOMAIN-SUFFIX,pximg.net
+DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,fanbox.cc
+DOMAIN,cdn.discordapp.com
+DOMAIN,media.discordapp.net
+DOMAIN-SUFFIX,patreonusercontent.com
+DOMAIN-SUFFIX,media.tumblr.com
+DOMAIN,live.staticflickr.com
+DOMAIN,wallhaven.cc
+DOMAIN,th.wallhaven.cc
+DOMAIN-SUFFIX,danbooru.donmai.us
+DOMAIN-SUFFIX,e-hentai.org
+DOMAIN-SUFFIX,exhentai.org
+DOMAIN-SUFFIX,ehgt.org
+DOMAIN-SUFFIX,deviantart.com
+DOMAIN-SUFFIX,wixmp.com
+DOMAIN-SUFFIX,gravatar.com
+
+# ==============================================================================
+# 3. 视频串流与音频 CDN（高带宽核心减负）
+# ==============================================================================
+# Twitch 1080p 视频流（twitch.tv 网页壳在 Force_Proxy 中走代理，视频流走 Zapret）
+DOMAIN-SUFFIX,ttvnw.net
+# SoundCloud 音频流
+DOMAIN-SUFFIX,sndcdn.com
+DOMAIN-SUFFIX,soundcloud.com
+# Vimeo 播放器（vimeo.com 网页壳与缩略图在 Force_Proxy 中走代理）
+DOMAIN,player.vimeo.com
+# Dailymotion / NicoNico / Rumble / 动漫种子站
+DOMAIN-SUFFIX,dailymotion.com
+DOMAIN-SUFFIX,dmcdn.net
+DOMAIN-SUFFIX,nicovideo.jp
+DOMAIN-SUFFIX,nimg.jp
+DOMAIN-SUFFIX,rumble.com
+DOMAIN-SUFFIX,nyaa.si
+DOMAIN-SUFFIX,xvideos.com
+DOMAIN-SUFFIX,xvideos-cdn.com
+DOMAIN-SUFFIX,xhamster.com
+DOMAIN-SUFFIX,xhcdn.com
+
+# ==============================================================================
+# 4. 热门可穿透日常网站（已剔除有地区 IP 限制的 OpenAI/Claude）
+# ==============================================================================
+# X.com 主站走 Zapret（Fastly 静态资源 twimg.com 已在 Force_Proxy 优先走代理）
+DOMAIN,x.com
+DOMAIN,www.x.com
+DOMAIN,api.x.com
+DOMAIN-SUFFIX,discord.com
+DOMAIN-SUFFIX,discord.gg
+DOMAIN-SUFFIX,discordapp.com
+DOMAIN-SUFFIX,patreon.com
+DOMAIN,bsky.app
+DOMAIN-SUFFIX,tumblr.com
+DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,medium.com
+DOMAIN-SUFFIX,quora.com
+DOMAIN-SUFFIX,quoracdn.net
+DOMAIN-SUFFIX,archiveofourown.org
+DOMAIN-SUFFIX,duckduckgo.com
+DOMAIN-SUFFIX,startpage.com
+DOMAIN-SUFFIX,proton.me
+DOMAIN-SUFFIX,protonmail.com
+DOMAIN-SUFFIX,proton.ch
+DOMAIN-SUFFIX,character.ai
+DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,vercel.app
+DOMAIN-SUFFIX,amazon.co.jp
+DOMAIN-SUFFIX,vrchat.com
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,polymarket.com
+DOMAIN-SUFFIX,thetvdb.com
+
+# ==============================================================================
+# 5. 路由器 Cloudflare 健康优选 IP（不加 no-resolve，自动匹配所有 CF 优选站点）
+# ==============================================================================
+# 路由器更新 CF 优选 IP 后，只需同步修改下面这几行即可。
+IP-CIDR,104.18.35.185/32
+IP-CIDR,104.18.39.124/32
+IP-CIDR,104.18.42.28/32
+IP-CIDR,104.18.45.11/32
+IP-CIDR,104.18.47.218/32
+IP-CIDR,172.64.154.50/32
+IP-CIDR,172.64.157.178/32
+IP-CIDR,172.64.159.197/32
